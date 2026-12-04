@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   design system here (the :root values, the base styles, anything else).
+   The platform ships no values and no base styles. The block below only
+   names Tailwind utilities after CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …) so the site's own markup has
+   class names to use; a variable the site does not define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --spacing-related: var(--space-related);
+  --spacing-group: var(--space-group);
+  --spacing-section: var(--space-section);
+
+  --text-display: var(--type-display);
+  --text-title: var(--type-title);
+  --text-heading: var(--type-heading);
+  --text-lead: var(--type-lead);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+.site-header { background: var(--surface); }
+.site-header-row { display:flex; align-items:center; gap:32px; min-height:64px; }
+.site-brand,.site-desktop { display:flex; align-items:center; gap:16px; }
+.site-brand { font-weight:750; gap:8px; }
+.site-account { margin-inline-start:auto; }
+.site-header a,.site-footer a { display:inline-flex; align-items:center; min-height:32px; }
+.site-header [aria-current=page] { text-decoration:underline; text-underline-offset:.22em; }
+.site-mobile { display:none; }
+.site-footer { background:var(--surface); padding-block:40px; }
+.site-footer-grid { display:grid; grid-template-columns: 2fr repeat(3,1fr); gap:24px; }
+.site-footer h2 { font-size:1rem; }
+.site-footer ul { padding:0; list-style:none; }
+.site-skip { position:absolute; top:8px; left:8px; z-index:50; padding:10px 16px; background:var(--surface); }
+.site-skip:not(:focus) { transform:translateY(calc(-100% - 8px)); }
+@media(max-width:720px) {
+ .site-desktop { display:none; }
+ .site-mobile { display:block; margin-inline-start:auto; }
+ .site-mobile summary { cursor:pointer; display:flex; align-items:center; min-height:44px; }
+ .site-header { position:relative; }
+ .site-header-row { gap:12px; }
+ .site-mobile nav { position:absolute; z-index:20; inset-inline:12px; top:100%; min-width:0; max-width:calc(100% - 24px); padding:16px; background:var(--surface); display:grid; gap:8px; }
+ .site-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+.contact-page { padding-block: var(--space-section); }
+.contact-page h1 { font-size: var(--type-title); text-wrap: balance; }
+.contact-grid { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--space-group); margin-top:var(--space-group); }
+.contact-ticket { display:grid; gap:var(--space-related); background:var(--surface); border-radius:var(--radius); padding:clamp(16px,3vw,32px); }
+.contact-ticket label { display:grid; gap:8px; font-weight:600; }
+.contact-ticket :is(input,textarea) { width:100%; min-height:44px; font:inherit; font-weight:400; padding:10px; border:1px solid #62717a; background:var(--page, white); border-radius:var(--radius-control); }
+.contact-ticket textarea { resize:vertical; }
+.contact-ticket button { min-height:44px; padding:8px 20px; background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-control); font-weight:700; cursor:pointer; }
+.contact-ticket button:hover { filter:brightness(.94); }
+.contact-ticket button:active { filter:brightness(.86); }
+.contact-ticket button:disabled { opacity:.65; cursor:wait; }
+.contact-ticket [role=status]:empty { margin:0; }
+.contact-grid section { padding:0; }
+.contact-detail h3 { font-size:var(--type-heading); }
+.contact-detail p { margin-top:.5em; }
+@media(max-width:760px) { .contact-grid { grid-template-columns:minmax(0,1fr); } }
+
+.inner-page { padding-block: var(--space-section); }
+.inner-page h1 { font-size: var(--type-title); text-wrap: balance; }
+.inner-lead { max-width: 74ch; margin-block: 12px var(--space-group); text-wrap: pretty; }
+.policy-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-group); }
+.policy-grid nav { align-self: start; background: var(--surface); padding: 16px; border-radius: var(--radius); }
+.policy-grid nav ul { display:flex; flex-wrap:wrap; column-gap:24px; list-style:none; padding:0; }
+.policy-grid nav a { display: flex; align-items: center; min-height: 32px; text-decoration: underline; }
+.policy-text { max-width: 74ch; display: grid; gap: var(--space-group); }
+.policy-text > section { padding-block: 0; }
+@media(max-width:760px) { .policy-grid { grid-template-columns: minmax(0,1fr); } }
+.pricing-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-related); }
+.pricing-grid article { display:grid; align-content:start; gap:12px; background:var(--surface); border-radius:var(--radius); padding:clamp(16px,3vw,28px); }
+.pricing-grid h3 { font-size:var(--type-heading); }
+.pricing-table { max-width:100%; overflow:auto; }
+.pricing-table table { width:100%; border-collapse:collapse; min-width:540px; }
+.pricing-table caption { text-align:left; font-weight:700; padding:12px; }
+.pricing-table :is(td,th) { text-align:left; padding:12px; border-bottom:1px solid var(--secondary-line); }
+.pricing-table thead { background:var(--surface); }
+.pricing-table time { display:block; padding:12px; }
+.pricing-page summary { cursor:pointer; min-height:44px; padding:10px 0; }
+.inner-action { display:inline-flex; align-items:center; justify-content:center; width:fit-content; min-height:44px; padding:8px 18px; border-radius:var(--radius-control); background:var(--accent); color:#10251d; font-weight:700; }
+.inner-action:hover { filter:brightness(.94); }
+.inner-action:active { filter:brightness(.86); }
+@media(max-width:760px) { .pricing-grid { grid-template-columns:minmax(0,1fr); } }
+
+/* Keep the expanded menu within the viewport even inside a narrow header row. */
+@media (max-width: 640px) {
+  .site-header { position: relative; }
+  .site-header .site-header-row, .site-header .site-mobile { position: static; }
+  .site-header .site-mobile nav { width: auto; grid-template-columns: minmax(0, 1fr); }
+  .site-header .site-mobile nav a { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

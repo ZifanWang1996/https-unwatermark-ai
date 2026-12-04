@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/cup-backdrop.png",
+    "/images/leather-stitching.jpg",
+    "/images/tabletop-shadow.jpg",
+    "/images/vision-manifest.json",
+    "/images/woven-detail.jpg",
+    "/images/entities/batch-size.svg",
+    "/images/entities/monthly-batch-photos.svg",
+    "/images/entities/download.svg"
+  ],
+  "missing": []
+}

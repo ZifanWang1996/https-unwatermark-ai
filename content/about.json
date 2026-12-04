@@ -1,0 +1,58 @@
+{
+  "title": "About This Photo Repair Tool | Https Unwatermark AI",
+  "description": "See who runs Https Unwatermark AI, how the photo repair tool works on your device, and which edits it is designed for.",
+  "h1": "About this photo repair tool",
+  "heroText": "Https Unwatermark AI is for people who need to clean up a marked photo they have permission to edit.",
+  "ctas": [
+    {
+      "label": "Repair a photo",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How repair works",
+      "body": "The tool reads JPEG photos and PNG files in your browser. A brush mask marks the area to repair on your device.",
+      "items": [
+        {
+          "title": "Review the result",
+          "body": "Compare the repaired image with the source before saving a PNG at the original dimensions."
+        },
+        {
+          "title": "Device limits",
+          "body": "A large image can exceed your browser’s available memory."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What it leaves out",
+      "body": "The tool does not detect marks automatically or recover the exact pixels hidden beneath them."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs the site",
+      "body": "Https Unwatermark AI is an independent site run by its owner and is not affiliated with unwatermark.ai. [Write to the owner through Contact Support](/contact/) with feedback about the editor."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://site.example/about/"
+      }
+    ]
+  }
+}

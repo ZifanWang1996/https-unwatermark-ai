@@ -1,0 +1,171 @@
+{
+  "title": "Free Photo Repair (https://unwatermark.ai/) | Https Unwatermark AI",
+  "description": "Remove a watermark from a photo for free with Https Unwatermark AI. Repair the marked area in your browser and compare the result before downloading.",
+  "h1": "A photo watermark remover alternative to https://unwatermark.ai/",
+  "heroText": "Repair a mark on one photo for free, without an account. Use this tool on photos you own or have permission to edit.",
+  "ctas": [
+    {
+      "label": "Repair a photo",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Photo repair tool",
+      "body": "Start with a JPEG or PNG. Local processing keeps the photo and the marked area on your device instead of uploading them for repair."
+    },
+    {
+      "id": "workflow",
+      "title": "From mark to download",
+      "body": "",
+      "steps": [
+        {
+          "title": "Find the whole mark",
+          "body": "Check where the mark ends before covering it. Faint lettering can extend past the solid part of a logo, and a narrow shadow under each letter can still make a word legible after its center is gone."
+        },
+        {
+          "title": "Cover the mark",
+          "body": "Mark the parts you want repaired. Leave useful details outside that area: on a product photo, the stitching near a label or the edge of a handle may be more important than the mark itself."
+        },
+        {
+          "title": "Compare the edges",
+          "body": "Use the before and after view to look along the boundary of the repair. Check whether straight edges still line up and whether the repaired patch is lighter or darker than the area beside it."
+        },
+        {
+          "title": "Save the result",
+          "body": "PNG export saves the edited photo at its original dimensions. [This image format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types) explains why PNG compression does not discard image detail. Keep the source file separately in case you need it again."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Where to try it",
+      "body": "The background matters more than whether the mark is text or a logo. These examples show how to decide if a photo is a good candidate before spending time on it.",
+      "items": [
+        {
+          "title": "Old shop name beside a product",
+          "body": "Try the photo of a ceramic cup with lettering out in the empty backdrop before trying the angle where the same lettering crosses the cup. One gives the repair more uninterrupted background to work from."
+        },
+        {
+          "title": "A date on a shadow",
+          "body": "On a tabletop photo, a date might cross from a bright patch into a soft shadow. Look for a sharp change in brightness where the original shadow faded gradually."
+        },
+        {
+          "title": "A stamp near a picture border",
+          "body": "A mark tucked into the corner of a photo is different from one near the center: there is less surrounding image to draw from. If the corner has no important detail, cropping may be simpler."
+        },
+        {
+          "title": "A mark across several colors",
+          "body": "Start with an alternate angle when a mark cuts through areas that should stay visibly distinct, such as a pale strap crossing a dark bag. A patch that blurs their boundary can misrepresent the product."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What repair can miss",
+      "body": "Watermark removal fills the marked area using surrounding image detail, a technique the [image inpainting guide](https://docs.opencv.org/4.x/df/d3d/tutorial_py_inpainting.html) illustrates. It cannot reveal the original pixels hidden under the mark.",
+      "items": [
+        {
+          "title": "Patterns have a rhythm",
+          "body": "Complex textures such as woven cloth can expose a repair when a repeating thread changes direction or spacing. A patch that looks plausible on a solid background may stand out on fabric."
+        },
+        {
+          "title": "Some details should not be guessed",
+          "body": "If a mark covers a model number, a measurement or a product ingredient, find a clean original or take another photo. A plausible patch is not a reliable source for information a buyer needs."
+        },
+        {
+          "title": "Check the picture where it will appear",
+          "body": "A small blemish may disappear in a listing tile but show up in the full product gallery. Check the exported image at both sizes before using it as the main listing photo."
+        },
+        {
+          "title": "Keep an alternative for a failed repair",
+          "body": "If the image will not open, use the [support form](/contact/) and include your browser, the file type and what happened. You do not need to send the photo to describe the problem."
+        }
+      ]
+    },
+    {
+      "id": "file-handling",
+      "title": "While the photo is open",
+      "body": "The site does not keep a working copy after you close the tab. Read the [privacy policy](/privacy/) for how account, billing and support information are handled separately."
+    },
+    {
+      "id": "closing",
+      "title": "Repair a photo now",
+      "body": "[Return to the photo tool](/#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I export a set of product photos together?",
+      "answer": "Yes. Paid batch processing lets you repair marks on a set of photos and get a single ZIP after your plan is checked. See [batch plans](/pricing/) if you need to deliver a whole set."
+    },
+    {
+      "question": "Will the download add a new watermark?",
+      "answer": "No. The download does not add a site logo or watermark, so you do not need an extra editing step to remove one."
+    },
+    {
+      "question": "Is this the tool operated at https://unwatermark.ai/?",
+      "answer": "No. Https Unwatermark AI is an independent site run by its owner and is not affiliated with the operator of that address."
+    },
+    {
+      "question": "Can I use it on a video or a document?",
+      "answer": "No. The editor is for still photos. It does not follow a moving mark across frames or make changes to a document page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Https Unwatermark AI",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I export a set of product photos together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paid batch processing lets you repair marks on a set of photos and get a single ZIP after your plan is checked. See <a href=\"/pricing/\">batch plans</a> if you need to deliver a whole set."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the download add a new watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The download does not add a site logo or watermark, so you do not need an extra editing step to remove one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this the tool operated at https://unwatermark.ai/?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Https Unwatermark AI is an independent site run by its owner and is not affiliated with the operator of that address."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it on a video or a document?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The editor is for still photos. It does not follow a moving mark across frames or make changes to a document page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
