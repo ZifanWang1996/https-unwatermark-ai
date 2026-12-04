@@ -123,3 +123,6 @@
 
 .repair-home h1 { font-weight: 800; text-wrap: balance; overflow-wrap: anywhere; }
 .repair-home > .repair-lead { text-wrap: balance; }
+
+.repair-home .ss-container, .pricing-page .ss-container { max-width: none; padding-inline: 0; }
+.repair-home summary { cursor: pointer; padding-block: 8px; }

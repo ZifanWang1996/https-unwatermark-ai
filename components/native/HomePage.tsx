@@ -13,10 +13,15 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <p className="repair-lead"><CopyText text={content.heroText} /></p>
       {content.sections?.map(section => {
         if (section.id === 'tool') return <section key={section.id} id={section.id} className="repair-bench" aria-label={section.title}><PhotoEditor t={uiStringsFor(config.language)} /><p>{<CopyText text={section.body} />}</p></section>;
-        if (section.id === 'closing' && action) return <Closing key={section.id} id={section.id} title={section.title} line={<CopyText text={section.body} />} action={<a href={action.href}>{action.label}</a>} />;
+        if (section.id === 'closing') return <div key={section.id}>
+          {content.faq?.length ? <Section id="faq" title={uiStringsFor(config.language).photoFaq}>
+            {content.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p><CopyText text={item.answer} /></p></details>)}
+          </Section> : null}
+          <Closing id={section.id} title={section.title} line={<CopyText text={section.body} />} action={action && <a href="#tool">{action.label}</a>} />
+        </div>;
         return <Section key={section.id} id={section.id} title={section.title} lead={<CopyText text={section.body} />}>
-          {section.steps?.length ? <Points items={section.steps} ordered /> : null}
-          {section.items?.length ? <Points items={section.items} /> : null}
+          {section.steps?.length ? <Points items={section.steps.map(item => ({ title: item.title, text: <CopyText text={item.body} /> }))} ordered /> : null}
+          {section.items?.length ? <Points items={section.items.map(item => ({ title: item.title, text: <CopyText text={item.body} /> }))} /> : null}
         </Section>;
       })}
     </Container>

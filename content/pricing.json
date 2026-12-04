@@ -116,7 +116,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Check your next charge and renewal date in your account before making a billing change."
+      "body": "Paid plans are not available to buy at launch. For questions about a past charge, use the [support form](/contact/)."
     }
   ],
   "faq": [
@@ -126,7 +126,7 @@
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "Cancel future renewals in [your account](/account/). You can keep using the paid plan until the end of the period you already paid for."
+      "answer": "Use the [support form](/contact/) to ask about stopping renewal on an existing subscription."
     },
     {
       "question": "Does cancelling refund my last payment?",
@@ -173,7 +173,7 @@
             "name": "How do I stop renewal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel future renewals in <a href=\"/account/\">your account</a>. You can keep using the paid plan until the end of the period you already paid for."
+              "text": "Use the <a href=\"/contact/\">support form</a> to ask about stopping renewal on an existing subscription."
             }
           },
           {

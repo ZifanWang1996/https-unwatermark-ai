@@ -14,39 +14,39 @@
     {
       "id": "tool",
       "title": "Photo repair tool",
-      "body": "Start with a JPEG or PNG. Local processing keeps the photo and the marked area on your device instead of uploading them for repair."
+      "body": "JPEG and PNG photos are processed on your device."
     },
     {
       "id": "workflow",
       "title": "From mark to download",
-      "body": "",
+      "body": "Start with an image you have permission to modify. Keep the original so you can judge the repair against it.",
       "steps": [
         {
           "title": "Find the whole mark",
-          "body": "Check where the mark ends before covering it. Faint lettering can extend past the solid part of a logo, and a narrow shadow under each letter can still make a word legible after its center is gone."
+          "body": "Choose a photo, then use the zoom slider to inspect where the mark ends. Faint lettering can extend past the solid part of a logo, and a narrow shadow under each letter can still make a word legible after its center is gone."
         },
         {
           "title": "Cover the mark",
-          "body": "Mark the parts you want repaired. Leave useful details outside that area: on a product photo, the stitching near a label or the edge of a handle may be more important than the mark itself."
+          "body": "Brush over the area or open More options and choose Rectangle for a straight-sided selection. Change the brush size for narrow details, switch to Erase to take part of the selection back, or use Undo or Reset to start over."
         },
         {
           "title": "Compare the edges",
-          "body": "Use the before and after view to look along the boundary of the repair. Check whether straight edges still line up and whether the repaired patch is lighter or darker than the area beside it."
+          "body": "Press Repair photo. You can cancel while the original is still visible. When the repair is ready, switch between Before and After at the same zoom. Look along the patch boundary for a broken line or an abrupt change in brightness."
         },
         {
           "title": "Save the result",
-          "body": "PNG export saves the edited photo at its original dimensions. [This image format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types) explains why PNG compression does not discard image detail. Keep the source file separately in case you need it again."
+          "body": "Download the full-size PNG after you are satisfied with the patch. The result shows its pixel dimensions beside the download. If the patch needs more work, adjust the selection and repair again without spending credits."
         }
       ]
     },
     {
       "id": "examples",
       "title": "Where to try it",
-      "body": "The background matters more than whether the mark is text or a logo. These examples show how to decide if a photo is a good candidate before spending time on it.",
+      "body": "The background matters more than whether the mark is text or a logo. Use these cases to judge which of your photos gives the repair the best chance.",
       "items": [
         {
           "title": "Old shop name beside a product",
-          "body": "Try the photo of a ceramic cup with lettering out in the empty backdrop before trying the angle where the same lettering crosses the cup. One gives the repair more uninterrupted background to work from."
+          "body": "Start with a photo where the lettering sits in an empty backdrop, rather than an angle where the lettering crosses the product. The first gives the repair more uninterrupted background to work from."
         },
         {
           "title": "A date on a shadow",
@@ -65,7 +65,7 @@
     {
       "id": "limits",
       "title": "What repair can miss",
-      "body": "Watermark removal fills the marked area using surrounding image detail, a technique the [image inpainting guide](https://docs.opencv.org/4.x/df/d3d/tutorial_py_inpainting.html) illustrates. It cannot reveal the original pixels hidden under the mark.",
+      "body": "The repair fills the marked area from nearby image detail, a technique illustrated in the [OpenCV inpainting guide](https://docs.opencv.org/4.x/df/d3d/tutorial_py_inpainting.html). It cannot recover the original pixels hidden under the mark.",
       "items": [
         {
           "title": "Patterns have a rhythm",
@@ -80,38 +80,38 @@
           "body": "A small blemish may disappear in a listing tile but show up in the full product gallery. Check the exported image at both sizes before using it as the main listing photo."
         },
         {
-          "title": "Keep an alternative for a failed repair",
-          "body": "If the image will not open, use the [support form](/contact/) and include your browser, the file type and what happened. You do not need to send the photo to describe the problem."
+          "title": "If the editor cannot read your photo",
+          "body": "Try a fresh JPEG or PNG export from your photo app. If it still will not open, use the [support form](/contact/) and include your browser, the file type and what happened. You do not need to send the photo."
         }
       ]
     },
     {
       "id": "file-handling",
       "title": "While the photo is open",
-      "body": "The site does not keep a working copy after you close the tab. Read the [privacy policy](/privacy/) for how account, billing and support information are handled separately."
+      "body": "Download the result before closing the tab: the editor does not keep a working copy for the next visit. The [privacy policy](/privacy/) explains how information you send through the contact form is handled."
     },
     {
       "id": "closing",
-      "title": "Repair a photo now",
-      "body": "[Return to the photo tool](/#tool)."
+      "title": "Ready to mark your photo?",
+      "body": "Choose the image you want to inspect and mark only the area that needs repair."
     }
   ],
   "faq": [
     {
       "question": "Can I export a set of product photos together?",
-      "answer": "Yes. Paid batch processing lets you repair marks on a set of photos and get a single ZIP after your plan is checked. See [batch plans](/pricing/) if you need to deliver a whole set."
+      "answer": "Not at launch. Open, repair and download each photo individually. Batch processing is not available in the current editor."
     },
     {
       "question": "Will the download add a new watermark?",
-      "answer": "No. The download does not add a site logo or watermark, so you do not need an extra editing step to remove one."
+      "answer": "No. The download does not add a site logo or watermark."
     },
     {
       "question": "Is this the tool operated at https://unwatermark.ai/?",
-      "answer": "No. Https Unwatermark AI is an independent site run by its owner and is not affiliated with the operator of that address."
+      "answer": "No. Https Unwatermark AI is an independent site and is not affiliated with the operator of that address."
     },
     {
       "question": "Can I use it on a video or a document?",
-      "answer": "No. The editor is for still photos. It does not follow a moving mark across frames or make changes to a document page."
+      "answer": "No. The editor handles still photos, not video frames or document pages."
     }
   ],
   "schema": {
@@ -137,7 +137,7 @@
             "name": "Can I export a set of product photos together?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Paid batch processing lets you repair marks on a set of photos and get a single ZIP after your plan is checked. See <a href=\"/pricing/\">batch plans</a> if you need to deliver a whole set."
+              "text": "Not at launch. Open, repair and download each photo individually. Batch processing is not available in the current editor."
             }
           },
           {
@@ -145,7 +145,7 @@
             "name": "Will the download add a new watermark?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The download does not add a site logo or watermark, so you do not need an extra editing step to remove one."
+              "text": "No. The download does not add a site logo or watermark."
             }
           },
           {
@@ -153,7 +153,7 @@
             "name": "Is this the tool operated at https://unwatermark.ai/?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Https Unwatermark AI is an independent site run by its owner and is not affiliated with the operator of that address."
+              "text": "No. Https Unwatermark AI is an independent site and is not affiliated with the operator of that address."
             }
           },
           {
@@ -161,7 +161,7 @@
             "name": "Can I use it on a video or a document?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The editor is for still photos. It does not follow a moving mark across frames or make changes to a document page."
+              "text": "No. The editor handles still photos, not video frames or document pages."
             }
           }
         ]
