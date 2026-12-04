@@ -126,3 +126,5 @@
 
 .repair-home .ss-container, .pricing-page .ss-container { max-width: none; padding-inline: 0; }
 .repair-home summary { cursor: pointer; padding-block: 8px; }
+
+.repair-home .ss-closing > .ss-container { padding-inline: clamp(16px, 4vw, 40px); }
