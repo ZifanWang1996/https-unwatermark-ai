@@ -1,48 +1,20 @@
 {
   "title": "Watermark Remover Pricing | Https Unwatermark AI",
-  "description": "Compare Free, Catalog and Studio from Https Unwatermark AI. Choose a batch plan for the way you refresh your product photos.",
+  "description": "Compare the free single-photo editor with planned batch tiers. Paid plans are not available at launch.",
   "h1": "Watermark remover pricing",
-  "heroText": "Repair an occasional product photo or choose a plan for regular catalog updates.",
+  "heroText": "Repair a single photo for free. Paid batch plans are not available at launch.",
   "ctas": [
     {
       "label": "Repair a photo for free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Choose Catalog monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "catalog"
-    },
-    {
-      "label": "Choose Catalog yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "catalog-year"
-    },
-    {
-      "label": "Choose Studio monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Choose Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-year"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pay by card through hosted checkout.",
+      "body": "Only the free single-photo editor is available at launch.",
       "items": [
         {
           "title": "Free",

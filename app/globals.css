@@ -128,3 +128,11 @@
 .repair-home summary { cursor: pointer; padding-block: 8px; }
 
 .repair-home .ss-closing > .ss-container { padding-inline: clamp(16px, 4vw, 40px); }
+
+/* Keep inset controls separate from the shared reading edge. */
+.inner-page .ss-section > .ss-container { max-width: none; padding-inline: 0; }
+.policy-grid nav { padding-inline: 0; background: transparent; }
+.contact-ticket { padding-inline: 0; background: transparent; }
+.photo-editor .drop:not(.drop-loaded) > button { background: var(--accent); color: #fff; min-width: 160px; cursor: pointer; }
+.photo-editor .drop:not(.drop-loaded) > button:hover { background: #10394d; }
+.photo-editor .drop:not(.drop-loaded) > button:active { background: #092635; }
