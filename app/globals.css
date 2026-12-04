@@ -78,7 +78,7 @@
 .contact-ticket label { display:grid; gap:8px; font-weight:600; }
 .contact-ticket :is(input,textarea) { width:100%; min-height:44px; font:inherit; font-weight:400; padding:10px; border:1px solid #62717a; background:var(--page, white); border-radius:var(--radius-control); }
 .contact-ticket textarea { resize:vertical; }
-.contact-ticket button { min-height:44px; padding:8px 20px; background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-control); font-weight:700; cursor:pointer; }
+.contact-ticket button { min-height:44px; padding:8px 20px; background:var(--accent); color:#fff; border-radius:var(--radius-control); font-weight:700; cursor:pointer; }
 .contact-ticket button:hover { filter:brightness(.94); }
 .contact-ticket button:active { filter:brightness(.86); }
 .contact-ticket button:disabled { opacity:.65; cursor:wait; }
@@ -108,7 +108,7 @@
 .pricing-table thead { background:var(--surface); }
 .pricing-table time { display:block; padding:12px; }
 .pricing-page summary { cursor:pointer; min-height:44px; padding:10px 0; }
-.inner-action { display:inline-flex; align-items:center; justify-content:center; width:fit-content; min-height:44px; padding:8px 18px; border-radius:var(--radius-control); background:var(--accent); color:#10251d; font-weight:700; }
+.inner-action { display:inline-flex; align-items:center; justify-content:center; width:fit-content; min-height:44px; padding:8px 18px; border-radius:var(--radius-control); background:var(--accent); color:#fff; font-weight:700; }
 .inner-action:hover { filter:brightness(.94); }
 .inner-action:active { filter:brightness(.86); }
 @media(max-width:760px) { .pricing-grid { grid-template-columns:minmax(0,1fr); } }
@@ -120,3 +120,6 @@
   .site-header .site-mobile nav { width: auto; grid-template-columns: minmax(0, 1fr); }
   .site-header .site-mobile nav a { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 }
+
+.repair-home h1 { font-weight: 800; text-wrap: balance; overflow-wrap: anywhere; }
+.repair-home > .repair-lead { text-wrap: balance; }

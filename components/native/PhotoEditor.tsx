@@ -70,7 +70,7 @@ export function PhotoEditor({t}: {t: UiStrings}) {
  const scale = photo ? Math.min(1,1024/Math.max(photo.width,photo.height)) : 1;
  return <div data-tool-id="single-photo" data-capability="single-photo" data-operation="mask-and-export" className="photo-editor">
   <div className={`drop${drag?' drag-over':''}${photo?' drop-loaded':''}`} onDragOver={e=>{e.preventDefault();setDrag(true);}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);void load(e.dataTransfer.files[0]);}}>
-   <input id="photo" name="photo" type="file" accept="image/jpeg,image/png" hidden ref={picker} aria-label={t.choosePhoto} onChange={e=>{void load(e.target.files?.[0]);e.target.value='';}}/>
+   <input id="photo" name="photo" data-tool-input="photo" type="file" accept="image/jpeg,image/png" hidden ref={picker} aria-label={t.choosePhoto} onChange={e=>{void load(e.target.files?.[0]);e.target.value='';}}/>
    <button type="button" ref={choose} onClick={()=>picker.current?.click()}>{photo?t.replacePhoto:t.choosePhoto}</button>
    {!photo && <p>{t.photoHint}</p>}{invalid && <p role="alert">{t.badPhoto}</p>}
   </div>

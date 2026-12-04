@@ -8,7 +8,7 @@ export default function AboutPage({content, config}: NativeRouteProps) {
   return <>
     <SiteHeader config={config}/>
     <main id="main-content">
-      <Container className="inner-page about-page"><article>
+      <Container className="inner-page about-page">
         <h1>{content.h1}</h1>
         <p className="inner-lead"><CopyText text={content.heroText}/></p>
         {content.sections?.map(section => (
@@ -17,7 +17,7 @@ export default function AboutPage({content, config}: NativeRouteProps) {
           </Section>
         ))}
         {action && <a className="inner-action" href={action.href}>{action.label}</a>}
-      </article></Container>
+      </Container>
     </main>
     <SiteFooter config={config}/>
   </>;
