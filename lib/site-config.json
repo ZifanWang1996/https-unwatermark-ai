@@ -1,7 +1,7 @@
 {
-  "title": "Photo Watermark Remover | Https Unwatermark AI",
+  "title": "Photo Watermark Remover | Photo Repair",
   "description": "Repair a selected mark in a photo on your device. Compare the result and download one photo free, or choose a plan for batches.",
-  "brandName": "Https Unwatermark AI",
+  "brandName": "Photo Repair",
   "domain": "https-unwatermark-ai.shipsite-preview.dev",
   "language": "en",
   "locales": [],
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Free Photo Repair (https://unwatermark.ai/) | Https Unwatermark AI",
-      "description": "Remove a watermark from a photo for free with Https Unwatermark AI. Repair the marked area in your browser and compare the result before downloading.",
+      "title": "Remove a watermark from your photo | Photo Repair",
+      "description": "Remove a watermark from a photo for free with Photo Repair. Repair the marked area in your browser and compare the result before downloading.",
       "index": true,
       "canonical": "/",
       "navLabel": "Photo Repair",
@@ -47,8 +47,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Watermark Remover Pricing | Https Unwatermark AI",
-      "description": "Compare Free, Catalog and Studio from Https Unwatermark AI. Choose a batch plan for the way you refresh your product photos.",
+      "title": "Watermark Remover Pricing | Photo Repair",
+      "description": "Compare Free, Catalog and Studio from Photo Repair. Choose a batch plan for the way you refresh your product photos.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -76,8 +76,8 @@
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "About This Photo Repair Tool | Https Unwatermark AI",
-      "description": "See who runs Https Unwatermark AI, how the photo repair tool works on your device, and which edits it is designed for.",
+      "title": "About This Photo Repair Tool | Photo Repair",
+      "description": "See who runs Photo Repair, how the photo repair tool works on your device, and which edits it is designed for.",
       "index": false,
       "canonical": "/about/",
       "navLabel": "About",
@@ -104,7 +104,7 @@
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "Contact Support | Https Unwatermark AI — Photo repair support",
+      "title": "Contact Support | Photo Repair — Photo repair support",
       "description": "Use the support form to ask about a photo repair result, request a feature, or get help with billing or privacy.",
       "index": false,
       "canonical": "/contact/",
@@ -132,7 +132,7 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy | Https Unwatermark AI — Photo repair privacy",
+      "title": "Privacy Policy | Photo Repair — Photo repair privacy",
       "description": "Read what stays on your device and how account, billing, and support information is used.",
       "index": false,
       "canonical": "/privacy/",
@@ -160,8 +160,8 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Use | Https Unwatermark AI — Photo repair terms",
-      "description": "Read the rules for editing images and using paid plan access on Https Unwatermark AI.",
+      "title": "Terms of Use | Photo Repair — Photo repair terms",
+      "description": "Read the rules for editing images and using paid plan access on Photo Repair.",
       "index": false,
       "canonical": "/terms/",
       "navLabel": "Terms of Use",
@@ -188,7 +188,7 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Refunds and Cancellation | Https Unwatermark AI",
+      "title": "Refunds and Cancellation | Photo Repair",
       "description": "Find out how to request cancellation of a paid plan or ask for a charge to be reviewed.",
       "index": false,
       "canonical": "/refund/",
@@ -1013,12 +1013,14 @@
       ]
     }
   ],
-  "footerNote": "An independent site, not affiliated with the operator of unwatermark.ai.",
+  "footerNote": "Only edit photos you own or have permission to edit.",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in"
-    ]
+      "google_sign_in",
+      "live_payment_keys"
+    ],
+    "reviewPricing": true
   }
 }

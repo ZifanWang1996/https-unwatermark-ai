@@ -45,7 +45,10 @@ export function PhotoEditor({t}: {t: UiStrings}) {
    const bitmap = await createImageBitmap(file), {width,height} = bitmap; bitmap.close();
    if (id !== generation.current) return;
    active.current?.abort(); active.current=undefined; setProgress(undefined);
-   setPhoto({file,width,height,example,url:URL.createObjectURL(file)}); edit(example ? [{mode:'rectangle',size:36,points:[{x:36,y:40},{x:106,y:63}]}] : []); setZoom(100); gesture.current=undefined; setDraft(undefined);
+   const nextPhoto = {file,width,height,example,url:URL.createObjectURL(file)};
+   const preset: MaskEdit[] = example ? [{mode:'rectangle',size:36,points:[{x:36,y:40},{x:106,y:63}]}] : [];
+   setPhoto(nextPhoto); edit(preset); setZoom(100); gesture.current=undefined; setDraft(undefined);
+   if (example) await run(nextPhoto,preset);
   } catch { if(id===generation.current) { if (example) throw Error('Invalid example photo'); setInvalid(true); } }
  }
  async function loadExample() {
@@ -60,16 +63,17 @@ export function PhotoEditor({t}: {t: UiStrings}) {
    await load(new File([blob], 'space-shuttle-portrait.png', {type:'image/png'}), true, id);
    if (id === generation.current) setExampleStatus('');
   } catch {
-   if (id === generation.current) setExampleStatus('Could not load the example. Try again or choose a photo.');
+   if (id === generation.current) setExampleStatus('Could not load the example. Check your connection and try again or choose a photo.');
   }
  }
  function edit(next: MaskEdit[]) { setEdits(next); setOutput(''); setError(''); }
- async function run() {
+ async function run(photoInput = photo, selection = edits) {
+  const photo = photoInput, edits = selection;
   if (!photo) { choose.current?.focus(); return; }
   if (!edits.length) { canvas.current?.focus(); return; }
   if (active.current) return;
   const job = new AbortController(); active.current = job;
-  setError(''); setOutput(''); setProgress({stage:'decode',completed:0,total:3});
+  setError(''); setProgress({stage:'decode',completed:0,total:3});
   try {
    await new Promise<void>(resolve => requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
    if(job.signal.aborted) return;
@@ -77,7 +81,7 @@ export function PhotoEditor({t}: {t: UiStrings}) {
    if (!selected) throw Error('empty');
    const patched = await repairPhoto(photo.file,mask,photo.width,photo.height,job.signal,setProgress);
    if (!job.signal.aborted) { setOutput(URL.createObjectURL(patched.blob)); setBefore(false); }
-  } catch(e) { if (!job.signal.aborted) setError(e instanceof Error && e.message==='empty' ? t.emptyMask : t.repairError); }
+  } catch(e) { if (!job.signal.aborted) setError(e instanceof Error && e.message==='engine' ? 'The local repair engine could not load. Check your connection and try again.' : e instanceof Error && e.message==='empty' ? t.emptyMask : t.repairError); }
   finally { if(active.current===job) { active.current=undefined; setProgress(undefined); } }
  }
  function point(event: React.PointerEvent<HTMLCanvasElement>) {

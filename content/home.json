@@ -1,8 +1,8 @@
 {
-  "title": "Free Photo Repair (https://unwatermark.ai/) | Https Unwatermark AI",
-  "description": "Remove a watermark from a photo for free with Https Unwatermark AI. Repair the marked area in your browser and compare the result before downloading.",
-  "h1": "A photo watermark remover alternative to https://unwatermark.ai/",
-  "heroText": "Repair a mark on one photo for free, without an account. Use this tool on photos you own or have permission to edit.",
+  "title": "Remove a watermark from your photo | Photo Repair",
+  "description": "Remove a watermark from a photo for free with Photo Repair. Repair the marked area in your browser and compare the result before downloading.",
+  "h1": "Remove a watermark from your photo",
+  "heroText": "Use only photos you own or have permission to edit. Local repair blends nearby pixels and may blur fine detail.",
   "ctas": [
     {
       "label": "Repair a photo",
@@ -106,8 +106,8 @@
       "answer": "No. The download does not add a site logo or watermark."
     },
     {
-      "question": "Is this the tool operated at https://unwatermark.ai/?",
-      "answer": "No. Https Unwatermark AI is an independent site and is not affiliated with the operator of that address."
+      "question": "Can I recover the exact detail under a mark?",
+      "answer": "No. Local repair fills the selection from nearby pixels. Large marks and detailed textures may blur or smear."
     },
     {
       "question": "Can I use it on a video or a document?",
@@ -119,7 +119,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Https Unwatermark AI",
+        "name": "Photo Repair",
         "url": "https://site.example/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
@@ -150,10 +150,10 @@
           },
           {
             "@type": "Question",
-            "name": "Is this the tool operated at https://unwatermark.ai/?",
+            "name": "Can I recover the exact detail under a mark?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Https Unwatermark AI is an independent site and is not affiliated with the operator of that address."
+              "text": "No. Local repair fills the selection from nearby pixels. Large marks and detailed textures may blur or smear."
             }
           },
           {

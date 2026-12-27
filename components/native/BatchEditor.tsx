@@ -18,6 +18,8 @@ export function BatchEditor() {
   const [mode, setMode] = useState<MaskEdit['mode']>('brush'), [size, setSize] = useState(36), [draft, setDraft] = useState<MaskEdit>();
   const [message, say] = useState(''), [allowance, setAllowance] = useState<Allowance>(), [busy, setBusy] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null), drag = useRef<MaskEdit | undefined>(undefined), job = useRef<AbortController | undefined>(undefined), reservation = useRef('');
+  const [practice, setPractice] = useState(false);
+  const currentItems = items;
   const photo = items[index];
   const scale = photo ? Math.min(1, 720 / Math.max(photo.width, photo.height)) : 1;
   const urls = useRef<string[]>([]);
@@ -47,25 +49,45 @@ export function BatchEditor() {
       say('Could not read the selection. Choose readable JPEG or PNG photos and try again.'); setBusy(false); return;
     }
     urls.current.forEach(url => URL.revokeObjectURL(url)); urls.current = next.map(item => item.url);
-    setItems(next); select(0); setResults([]); setAllowance(undefined);
+    setPractice(false); showAfter([]); setItems(next); select(0); setResults([]); setAllowance(undefined);
     try { setAllowance(await access('status')); say(''); } catch (error) { say((error as Error).message); }
     finally { setBusy(false); }
   }
   function change(edits: MaskEdit[]) {
     setItems(current => current.map((item, i) => i === index ? { ...item, edits } : item));
-    setResults([]);
+
   }
   function point(event: React.PointerEvent<HTMLCanvasElement>) {
     const box = event.currentTarget.getBoundingClientRect();
     return { x: (event.clientX - box.left) / box.width * photo.width, y: (event.clientY - box.top) / box.height * photo.height };
   }
-  async function start() {
+  async function demo() {
+    setBusy(true); say('Loading two practice photos…');
+    const pair: Item[] = [];
+    try {
+      for (const name of ['astronaut-practice','table-practice']) {
+        const response = await fetch(`/images/${name}.png`);
+        if (!response.ok) throw Error();
+        const file = new File([await response.blob()], `${name}.png`, {type:'image/png'});
+        const bitmap = await createImageBitmap(file);
+        const {width,height} = bitmap; bitmap.close();
+        pair.push({file,width,height,url:URL.createObjectURL(file),edits:[{mode:'rectangle',size:36,points:[{x:36,y:40},{x:110,y:63}]}]});
+      }
+    } catch {
+      pair.forEach(item=>URL.revokeObjectURL(item.url));
+      say('Could not load practice photos. Check your connection and retry.'); setBusy(false); return;
+    }
+    urls.current.forEach(url=>URL.revokeObjectURL(url)); urls.current=pair.map(item=>item.url);
+    setItems(pair); setPractice(true); select(0); setResults([]); setAllowance(undefined);
+    await start(pair,true);
+  }
+  async function start(items: Item[] = currentItems, free = practice) {
     if (job.current) return;
     if (!items.length || items.some(item => !item.edits.length)) { say('Mask a mark on each photo before starting.'); return; }
     const controller = new AbortController(), id = crypto.randomUUID(), next: Result[] = [];
-    job.current = controller; setBusy(true); setResults([]); showAfter([]); say('Checking allowance…');
+    job.current = controller; setBusy(true); say(free ? 'Preparing practice photos…' : 'Checking allowance…');
     try {
-      setAllowance(await access('reserve', { id, count: items.length }));
+      if (!free) setAllowance(await access('reserve', { id, count: items.length }));
       for (const [i, item] of items.entries()) {
         controller.signal.throwIfAborted();
         const { mask, selected } = selectionBytes(item.edits, item.width, item.height);
@@ -74,22 +96,21 @@ export function BatchEditor() {
         next.push({ blob, url: URL.createObjectURL(blob) });
       }
       controller.signal.throwIfAborted();
-      setAllowance(await access('complete', { id })); reservation.current = id;
-      setResults(next); say(`${next.length} ${next.length === 1 ? 'photo' : 'photos'} repaired`);
+      if (!free) setAllowance(await access('complete', { id })); reservation.current = id;
+      showAfter(next.map((_,i)=>i)); setResults(next); say(`${next.length} ${next.length === 1 ? 'photo' : 'photos'} repaired`);
     } catch (error) {
       next.forEach(result => URL.revokeObjectURL(result.url));
       let update = '';
-      try { setAllowance(await access('release', { id })); update = ' Allowance updated.'; } catch { /* Access may never have been granted. */ }
+      if (!free) try { setAllowance(await access('release', { id })); update = ' Allowance updated.'; } catch { /* Access may never have been granted. */ }
       say((controller.signal.aborted ? 'Batch canceled.' : (error as Error).message) + update);
     } finally { job.current = undefined; setBusy(false); }
   }
   async function download() {
     setBusy(true);
     try {
-      await access('export', { id: reservation.current });
-      const { makeBatchZip } = await import('@/lib/batch-zip');
+      const { makeBatchZip } = await import('@/lib/batch-zip').catch(()=>{throw Error('ZIP exporter could not load. Check your connection and retry export.');});
       const blob = await makeBatchZip(results.map(result => result.blob));
-      setAllowance(await access('export', { id: reservation.current }));
+      if (!practice) setAllowance(await access('export', { id: reservation.current }));
       const url = URL.createObjectURL(blob), link = document.createElement('a');
       link.href = url; link.download = 'repaired-photos.zip'; link.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
@@ -98,6 +119,7 @@ export function BatchEditor() {
   return <section id="batch-repair" className="repair-bench photo-editor batch-editor" data-tool-id="batch-photo" data-capability="batch-photo" data-operation="batch-repair-and-export" aria-labelledby="batch-title">
     <h2 id="batch-title">Batch repair</h2>
     <p>Mask each photo and export the full-size PNGs together. Photos stay on this device.</p>
+    <p><button type="button" disabled={busy} onClick={()=>void demo()}>Try two practice photos</button> NASA portrait and tabletop · $0 · no allowance used</p>
     <label htmlFor="batch-photos">Choose photos</label>{' '}
     <input id="batch-photos" name="photos" data-tool-input="photos" style={{ maxWidth: '100%' }} type="file" multiple accept="image/jpeg,image/png" disabled={busy} onChange={event => { void load(Array.from(event.currentTarget.files ?? [])); event.currentTarget.value = ''; }} />
     <details><summary>More options</summary><div className="batch-controls">
@@ -117,13 +139,13 @@ export function BatchEditor() {
       </div><button type="button" disabled={busy || !photo.edits.length} onClick={() => change(photo.edits.slice(0, -1))}>Undo mask edit</button>
     </>}
     {allowance && <p data-shipsite-plan={allowance.plan}>{allowance.plan}: {allowance.remaining} photos remaining this month · {allowance.perBatch} per batch</p>}
-    {!!items.length && <p>Allowance used on successful repair: {items.length} {items.length === 1 ? 'photo' : 'photos'}.</p>}
+    {!practice && !!items.length && <p>Allowance used on successful repair: {items.length} {items.length === 1 ? 'photo' : 'photos'}.</p>}
     <div className="batch-controls"><button type="button" data-primary-action data-tool-primary data-primary className="primary" disabled={busy} onClick={() => void start()}>Repair batch</button>{busy && job.current && <button type="button" onClick={() => job.current?.abort()}>Cancel batch</button>}</div>
     <p role="status">{message}</p>
     {!!results.length && <><h3>Batch results</h3>{results.map((result, i) => <figure key={result.url} data-batch-result>
       <img loading="lazy" className="batch-result-image" alt={`${after.includes(i) ? 'Repaired' : 'Original'} photo ${i + 1}`} src={after.includes(i) ? result.url : items[i].url} />
       <figcaption>Photo {i + 1} · {items[i].width} × {items[i].height} PNG</figcaption>
-      <button type="button" aria-pressed={after.includes(i)} onClick={() => showAfter(current => current.includes(i) ? current.filter(value => value !== i) : [...current, i])}>Show repaired photo {i + 1}</button>
+      <button type="button" aria-pressed={after.includes(i)} onClick={() => showAfter(current => current.includes(i) ? current.filter(value => value !== i) : [...current, i])}>Show {after.includes(i) ? 'original' : 'repaired'} photo {i + 1}</button>
     </figure>)}<button type="button" disabled={busy} onClick={() => void download()}>Export batch as ZIP</button></>}
   </section>;
 }
