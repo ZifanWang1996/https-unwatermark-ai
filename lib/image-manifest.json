@@ -77,6 +77,22 @@
       }
     ]
   },
+  "/images/table-practice.png": {
+    "width": 640,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/images/derived/table-practice.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/table-practice.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/tabletop-shadow.jpg": {
     "width": 852,
     "height": 1300,
