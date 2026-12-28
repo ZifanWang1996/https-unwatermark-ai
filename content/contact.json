@@ -1,0 +1,51 @@
+{
+  "title": "Contact Support | Https Unwatermark AI — Photo repair support",
+  "description": "Use the support form to ask about a photo repair result, request a feature, or get help with billing or privacy.",
+  "h1": "Contact Support",
+  "heroText": "Use the form on this page to send your message to the site owner. Include a reply address so the owner can follow up.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "requests",
+      "title": "What to include",
+      "body": "A few details help the owner understand what went wrong or what you need.",
+      "items": [
+        {
+          "title": "Repair or feature request",
+          "body": "Describe the file type, what you masked, and how the result differed from what you expected. For a feature request, describe the edit you could not make."
+        },
+        {
+          "title": "Billing question",
+          "body": "Include the charge date and receipt reference if you have one. For a charge you want reviewed, see [refunds and cancellation](/refund/)."
+        },
+        {
+          "title": "Privacy request",
+          "body": "Tell us which information you want to access, correct, or delete. See the [privacy policy](/privacy/) for the difference between photos and account information."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What support cannot do",
+      "body": "Support cannot grant permission to edit someone else’s image. Keep original photos, passwords, and full card numbers out of your message."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact Support",
+        "item": "https://site.example/contact/"
+      }
+    ]
+  }
+}
