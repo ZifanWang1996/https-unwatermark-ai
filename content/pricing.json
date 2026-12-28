@@ -1,0 +1,171 @@
+{
+  "title": "Watermark Remover Pricing | Https Unwatermark AI",
+  "description": "Compare the free single-photo editor with planned batch tiers. Paid plans are not available at launch.",
+  "h1": "Watermark remover pricing",
+  "heroText": "Repair a single photo for free. Paid batch plans are not available at launch.",
+  "ctas": [
+    {
+      "label": "Repair a photo for free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Only the free single-photo editor is available at launch.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. For an occasional repair. Compare and download a photo without signing in. No added watermark."
+        },
+        {
+          "title": "Catalog",
+          "body": "$3.90 for the first month for new customers, then $7/month. Recommended for weekly shop updates. Prepare a set of photos for a listing update."
+        },
+        {
+          "title": "Catalog",
+          "body": "About $5.83/month, save 17%. Billed $70 yearly. Cover a year of regular shop updates in one payment."
+        },
+        {
+          "title": "Studio",
+          "body": "$15 a month. For sellers who refresh larger collections several times a week."
+        },
+        {
+          "title": "Studio",
+          "body": "$12.50/month, save 17%. Billed $150 yearly. For sellers who maintain larger collections year-round."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "Batch repair and packaging happen on your device.",
+      "table": {
+        "caption": "Repair and export by plan",
+        "columns": [
+          "Feature",
+          "Free",
+          "Catalog",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Images per batch",
+              "Single photo only",
+              "10",
+              "25"
+            ],
+            "recordKey": "batch-size",
+            "observedAt": "2026-12-04T10:38:14.927Z"
+          },
+          {
+            "cells": [
+              "Batch photos per month",
+              "Not included",
+              "100",
+              "500"
+            ],
+            "recordKey": "monthly-batch-photos",
+            "observedAt": "2026-12-04T10:38:14.927Z"
+          },
+          {
+            "cells": [
+              "Download",
+              "Individual photo",
+              "One ZIP of full-size PNGs per batch",
+              "One ZIP of full-size PNGs per batch"
+            ],
+            "recordKey": "download",
+            "observedAt": "2026-12-04T10:38:14.927Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-04T10:38:14.927Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Paid plans are not available to buy at launch. For questions about a past charge, use the [support form](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does my batch allowance reset?",
+      "answer": "It resets each month on your subscription cycle, even if you pay yearly. Batch access is checked against your plan before a batch runs."
+    },
+    {
+      "question": "How do I stop renewal?",
+      "answer": "Use the [support form](/contact/) to ask about stopping renewal on an existing subscription."
+    },
+    {
+      "question": "Does cancelling refund my last payment?",
+      "answer": "No. Cancellation stops renewal; it is not a refund request. Start with the [refund and cancellation policy](/refund/) for eligibility and how to request a refund."
+    },
+    {
+      "question": "Can I use the introductory price again after cancelling?",
+      "answer": "No. The introductory price applies only to your first purchase of the offer. If a charge does not match what you expected, use the [support form](/contact/) and include the date and amount."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When does my batch allowance reset?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It resets each month on your subscription cycle, even if you pay yearly. Batch access is checked against your plan before a batch runs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the <a href=\"/contact/\">support form</a> to ask about stopping renewal on an existing subscription."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does cancelling refund my last payment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cancellation stops renewal; it is not a refund request. Start with the <a href=\"/refund/\">refund and cancellation policy</a> for eligibility and how to request a refund."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the introductory price again after cancelling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The introductory price applies only to your first purchase of the offer. If a charge does not match what you expected, use the <a href=\"/contact/\">support form</a> and include the date and amount."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

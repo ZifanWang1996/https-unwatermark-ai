@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04T14:01:20.074Z",
+  "assets": {
+    "/images/cup-backdrop.png": {
+      "path": "/images/cup-backdrop.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#e8e7e7",
+        "#e2ddda",
+        "#e6e1db",
+        "#bc693a",
+        "#d5a14a"
+      ],
+      "contentDescription": "An orange handleless ceramic cup and a yellow mug sit on a pale tabletop against a plain light gray backdrop.",
+      "subjectTags": [
+        "ceramic",
+        "cup",
+        "mug",
+        "orange",
+        "yellow"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 93,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T14:01:20.074Z",
+      "sourceEtag": "9ef4245f18d41fb134e4aeee60b808bf"
+    },
+    "/images/leather-stitching.jpg": {
+      "path": "/images/leather-stitching.jpg",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#070606",
+        "#141413",
+        "#13110e",
+        "#262625",
+        "#110f0d"
+      ],
+      "contentDescription": "A close-up of a dark leather bag shows pale stitching along curved seams, metal rivets, and a shiny metal ring against a dark background.",
+      "subjectTags": [
+        "leather",
+        "bag",
+        "stitching",
+        "seam",
+        "rivets",
+        "metal ring"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T14:01:20.074Z",
+      "sourceEtag": "f9e4ce90fd7d615ddabc250a5f77b23d"
+    },
+    "/images/tabletop-shadow.jpg": {
+      "path": "/images/tabletop-shadow.jpg",
+      "width": 852,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#3a3439",
+        "#27191a",
+        "#3b2c28",
+        "#4b4243",
+        "#433939"
+      ],
+      "contentDescription": "A red apple and a worn book sit on a pale tabletop, casting shadows in sunlight that filters through a sheer curtain.",
+      "subjectTags": [
+        "apple",
+        "book",
+        "tabletop",
+        "sunlight",
+        "shadow",
+        "curtain"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 79,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T14:01:20.074Z",
+      "sourceEtag": "f28235b7a74fb20f17eb290075d8552d"
+    },
+    "/images/woven-detail.jpg": {
+      "path": "/images/woven-detail.jpg",
+      "width": 1880,
+      "height": 1250,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#666467",
+        "#3c4456",
+        "#464956",
+        "#57555c",
+        "#575761"
+      ],
+      "contentDescription": "Interlaced blue, cream, and muted purple strands form a repeating pattern, with individual threads in focus across the center.",
+      "subjectTags": [
+        "woven fabric",
+        "threads",
+        "pattern",
+        "close-up",
+        "blue"
+      ],
+      "composition": "texture",
+      "textDensity": "none",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "decorative-texture",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T14:01:20.074Z",
+      "sourceEtag": "fc9697880282ab6dd74e38e361df5144"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-04T14:01:20.074Z"
+  }
+}

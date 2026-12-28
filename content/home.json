@@ -1,0 +1,171 @@
+{
+  "title": "Remove a watermark from your photo | Photo Repair",
+  "description": "Remove a watermark from a photo for free with Photo Repair. Repair the marked area in your browser and compare the result before downloading.",
+  "h1": "Remove a watermark from your photo",
+  "heroText": "Use only photos you own or have permission to edit. Local repair blends nearby pixels and may blur fine detail.",
+  "ctas": [
+    {
+      "label": "Repair a photo",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Photo repair tool",
+      "body": "JPEG and PNG photos are processed on your device."
+    },
+    {
+      "id": "workflow",
+      "title": "From mark to download",
+      "body": "Start with an image you have permission to modify. Keep the original so you can judge the repair against it.",
+      "steps": [
+        {
+          "title": "Find the whole mark",
+          "body": "Choose a photo, then use the zoom slider to inspect where the mark ends. Faint lettering can extend past the solid part of a logo, and a narrow shadow under each letter can still make a word legible after its center is gone."
+        },
+        {
+          "title": "Cover the mark",
+          "body": "Brush over the area or open More options and choose Rectangle for a straight-sided selection. Change the brush size for narrow details, switch to Erase to take part of the selection back, or use Undo or Reset to start over."
+        },
+        {
+          "title": "Compare the edges",
+          "body": "Press Repair photo. You can cancel while the original is still visible. When the repair is ready, switch between Before and After at the same zoom. Look along the patch boundary for a broken line or an abrupt change in brightness."
+        },
+        {
+          "title": "Save the result",
+          "body": "Download the full-size PNG after you are satisfied with the patch. The result shows its pixel dimensions beside the download. If the patch needs more work, adjust the selection and repair again without spending credits."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Where to try it",
+      "body": "The background matters more than whether the mark is text or a logo. Use these cases to judge which of your photos gives the repair the best chance.",
+      "items": [
+        {
+          "title": "Old shop name beside a product",
+          "body": "Start with a photo where the lettering sits in an empty backdrop, rather than an angle where the lettering crosses the product. The first gives the repair more uninterrupted background to work from."
+        },
+        {
+          "title": "A date on a shadow",
+          "body": "On a tabletop photo, a date might cross from a bright patch into a soft shadow. Look for a sharp change in brightness where the original shadow faded gradually."
+        },
+        {
+          "title": "A stamp near a picture border",
+          "body": "A mark tucked into the corner of a photo is different from one near the center: there is less surrounding image to draw from. If the corner has no important detail, cropping may be simpler."
+        },
+        {
+          "title": "A mark across several colors",
+          "body": "Start with an alternate angle when a mark cuts through areas that should stay visibly distinct, such as a pale strap crossing a dark bag. A patch that blurs their boundary can misrepresent the product."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What repair can miss",
+      "body": "The repair fills the marked area from nearby image detail, a technique illustrated in the [OpenCV inpainting guide](https://docs.opencv.org/4.x/df/d3d/tutorial_py_inpainting.html). It cannot recover the original pixels hidden under the mark.",
+      "items": [
+        {
+          "title": "Patterns have a rhythm",
+          "body": "Complex textures such as woven cloth can expose a repair when a repeating thread changes direction or spacing. A patch that looks plausible on a solid background may stand out on fabric."
+        },
+        {
+          "title": "Some details should not be guessed",
+          "body": "If a mark covers a model number, a measurement or a product ingredient, find a clean original or take another photo. A plausible patch is not a reliable source for information a buyer needs."
+        },
+        {
+          "title": "Check the picture where it will appear",
+          "body": "A small blemish may disappear in a listing tile but show up in the full product gallery. Check the exported image at both sizes before using it as the main listing photo."
+        },
+        {
+          "title": "If the editor cannot read your photo",
+          "body": "Try a fresh JPEG or PNG export from your photo app. If it still will not open, use the [support form](/contact/) and include your browser, the file type and what happened. You do not need to send the photo."
+        }
+      ]
+    },
+    {
+      "id": "file-handling",
+      "title": "While the photo is open",
+      "body": "Download the result before closing the tab: the editor does not keep a working copy for the next visit. The [privacy policy](/privacy/) explains how information you send through the contact form is handled."
+    },
+    {
+      "id": "closing",
+      "title": "Ready to mark your photo?",
+      "body": "Choose the image you want to inspect and mark only the area that needs repair."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I export a set of product photos together?",
+      "answer": "Not at launch. Open, repair and download each photo individually. Batch processing is not available in the current editor."
+    },
+    {
+      "question": "Will the download add a new watermark?",
+      "answer": "No. The download does not add a site logo or watermark."
+    },
+    {
+      "question": "Can I recover the exact detail under a mark?",
+      "answer": "No. Local repair fills the selection from nearby pixels. Large marks and detailed textures may blur or smear."
+    },
+    {
+      "question": "Can I use it on a video or a document?",
+      "answer": "No. The editor handles still photos, not video frames or document pages."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Photo Repair",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I export a set of product photos together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not at launch. Open, repair and download each photo individually. Batch processing is not available in the current editor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the download add a new watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The download does not add a site logo or watermark."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I recover the exact detail under a mark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Local repair fills the selection from nearby pixels. Large marks and detailed textures may blur or smear."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it on a video or a document?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The editor handles still photos, not video frames or document pages."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
