@@ -146,6 +146,8 @@ export function BatchEditor() {
       <img loading="lazy" className="batch-result-image" alt={`${after.includes(i) ? 'Repaired' : 'Original'} photo ${i + 1}`} src={after.includes(i) ? result.url : items[i].url} />
       <figcaption>Photo {i + 1} · {items[i].width} × {items[i].height} PNG</figcaption>
       <button type="button" aria-pressed={after.includes(i)} onClick={() => showAfter(current => current.includes(i) ? current.filter(value => value !== i) : [...current, i])}>Show {after.includes(i) ? 'original' : 'repaired'} photo {i + 1}</button>
-    </figure>)}<button type="button" disabled={busy} onClick={() => void download()}>Export batch as ZIP</button></>}
+    </figure>)}<button type="button" disabled={busy} onClick={() => void download()}>Export batch as ZIP</button>
+    {!practice && <small>How did the repairs turn out? <a href="/contact/" target="_blank" rel="noopener noreferrer">Share feedback (opens in a new tab)</a></small>}
+    </>}
   </section>;
 }

@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from '../site/SiteChrome';
-import { Container, Section } from '../Layout';
+import { Section } from '../Layout';
 import { CopyText } from './CopyText';
 import { uiStringsFor } from '../../lib/ui-strings';
 import type { NativeRouteProps } from './registry';
@@ -9,11 +9,15 @@ export default function PricingPage({content, config}: NativeRouteProps) {
   const action = content.ctas?.find(cta => cta.href === '/');
   return <>
     <SiteHeader config={config}/>
-    <main id="main-content">
-      <Container className="inner-page pricing-page">
-        <h1>{content.h1}</h1>
-        <p className="inner-lead"><CopyText text={content.heroText}/></p>
-        {content.sections?.map(section => {
+    <main id="main-content" className="pricing-page">
+      <Section level={1} title={content.h1} lead={content.heroText}>
+        <div>
+          <p>Download one full-size PNG at a time for free. The planned paid tiers would let you mark each photo separately and download all the repaired PNGs in one ZIP.{' '}
+            <a href="/#batch-repair">Try the batch editor with two practice photos</a>
+          </p>
+        </div>
+      </Section>
+      {content.sections?.map(section => {
           const table = section.table;
           const plans = section.items ?? [];
           return <Section key={section.id} id={section.id} title={section.title} lead={section.id === 'plans' ? t.pricingUnavailable : section.id === 'faq' ? undefined : <CopyText text={section.body}/> }>
@@ -37,8 +41,7 @@ export default function PricingPage({content, config}: NativeRouteProps) {
             </div>}
             {section.id === 'faq' && content.faq?.map(item => <details key={item.question}><summary>{item.question}</summary><p><CopyText text={item.answer}/></p></details>)}
           </Section>;
-        })}
-      </Container>
+      })}
     </main>
     <SiteFooter config={config}/>
   </>;

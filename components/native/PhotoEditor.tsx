@@ -117,6 +117,7 @@ export function PhotoEditor({t}: {t: UiStrings}) {
    {progress&&<div role="status"><label>{t[progress.stage]} <progress max={progress.total} value={progress.completed}/></label></div>}
    {error&&<p role="alert">{error}</p>}
    {output&&photo&&<div className="photo-result" data-tool-output data-state="result"><div className="photo-controls"><button type="button" aria-pressed={before} onClick={()=>setBefore(true)}>{t.before}</button><button type="button" aria-pressed={!before} onClick={()=>setBefore(false)}>{t.after}</button></div><span>{photo.width} × {photo.height} PNG</span><a className="photo-download" href={output} download={`${photo.file.name.replace(/\.[^.]+$/,'')}-repaired.png`}>{t.downloadPhoto}</a><a href="#batch-repair">Repair more photos in a batch</a></div>}
+   {output && photo && !photo.example && <small>How did the repair turn out? <a href="/contact/" target="_blank" rel="noopener noreferrer">Share feedback (opens in a new tab)</a></small>}
   </div>
  </div>;
 }
