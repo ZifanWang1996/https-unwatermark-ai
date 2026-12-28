@@ -1,3 +1,4 @@
+import { ProductionAnalytics } from "./ProductionAnalytics";
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
@@ -418,6 +419,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        <ProductionAnalytics />
       </body>
     </html>
   );

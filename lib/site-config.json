@@ -597,6 +597,7 @@
       "inputs": [
         {
           "id": "photo",
+          "paintAfterUpload": true,
           "kind": "file",
           "label": "Choose photo",
           "required": true,
