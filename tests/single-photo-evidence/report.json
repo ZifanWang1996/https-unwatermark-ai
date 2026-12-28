@@ -1,0 +1,89 @@
+{
+  "chromium": "151.0.7922.34",
+  "input": {
+    "format": "png",
+    "width": 2400,
+    "height": 1600,
+    "bytes": 115676,
+    "sha256": "9849b06fbe66e7ca71191482631d87e518d20b85b88ad8b968039435a1bc75da",
+    "rgba": "efe46439605f4581167cefcefa31d43d30d5e576a70ce10a4901b2d808d18072"
+  },
+  "second": {
+    "format": "png",
+    "width": 1280,
+    "height": 960,
+    "bytes": 18379,
+    "sha256": "afba67654ac05cf87fcd71c5fd7b9286842dc5da42c0c050712d95499d66fd5a",
+    "rgba": "8d11777e0c26404f02ab36cb5c6e78c6f0a47c60c1bd3fd9349663f5921c4e10"
+  },
+  "runs": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "maskAlpha": 255,
+      "repairMs": 2399,
+      "views": [
+        {
+          "label": "Original",
+          "rgba": "efe46439605f4581167cefcefa31d43d30d5e576a70ce10a4901b2d808d18072"
+        },
+        {
+          "label": "Repaired",
+          "rgba": "006692507c3b89f885f2aa14ed245d036569f0952108236284a9146768bfda95"
+        },
+        {
+          "label": "Original",
+          "rgba": "efe46439605f4581167cefcefa31d43d30d5e576a70ce10a4901b2d808d18072"
+        }
+      ],
+      "filename": "marked-repaired.png",
+      "download": {
+        "format": "png",
+        "width": 2400,
+        "height": 1600,
+        "bytes": 145236,
+        "sha256": "1a1503e1f3f2e27ab4643d4c13d37f56bc17dc2604c159a4dc534b0f974ba944",
+        "rgba": "006692507c3b89f885f2aa14ed245d036569f0952108236284a9146768bfda95"
+      },
+      "changedMark": 6400,
+      "changedOutsideStroke": 0,
+      "remainingDownloads": 0
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "maskAlpha": 255,
+      "repairMs": 9128,
+      "views": [
+        {
+          "label": "Original",
+          "rgba": "efe46439605f4581167cefcefa31d43d30d5e576a70ce10a4901b2d808d18072"
+        },
+        {
+          "label": "Repaired",
+          "rgba": "006692507c3b89f885f2aa14ed245d036569f0952108236284a9146768bfda95"
+        },
+        {
+          "label": "Original",
+          "rgba": "efe46439605f4581167cefcefa31d43d30d5e576a70ce10a4901b2d808d18072"
+        }
+      ],
+      "filename": "marked-repaired.png",
+      "download": {
+        "format": "png",
+        "width": 2400,
+        "height": 1600,
+        "bytes": 145236,
+        "sha256": "1a1503e1f3f2e27ab4643d4c13d37f56bc17dc2604c159a4dc534b0f974ba944",
+        "rgba": "006692507c3b89f885f2aa14ed245d036569f0952108236284a9146768bfda95"
+      },
+      "changedMark": 6400,
+      "changedOutsideStroke": 0,
+      "remainingDownloads": 0
+    }
+  ]
+}
