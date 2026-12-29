@@ -598,6 +598,7 @@
         {
           "id": "photo",
           "kind": "file",
+          "paintAfterUpload": true,
           "label": "Choose photo",
           "required": true,
           "typical": {
@@ -1014,6 +1015,7 @@
     }
   ],
   "footerNote": "Only edit photos you own or have permission to edit.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1023,7 +1025,6 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-JNEQC3X0G8"
   },
