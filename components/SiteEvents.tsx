@@ -140,6 +140,7 @@ function watch(): void {
   }).observe(document.documentElement, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["data-state"] });
   document.addEventListener("click", (event) => {
     const target = event.target as Element | null;
+    if (target?.closest?.('a[href="#batch-repair"], a[href="/#batch-repair"]')) trackSeen("batch_offer_click", {});
     const control = target?.closest?.("[data-shipsite-export], [data-tool-download], a[download]");
     if (!control) return;
     const root = rootOf(event);
