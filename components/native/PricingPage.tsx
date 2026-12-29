@@ -21,9 +21,9 @@ export default function PricingPage({content, config}: NativeRouteProps) {
           const table = section.table;
           const plans = section.items ?? [];
           return <Section key={section.id} id={section.id} title={section.title} lead={section.id === 'plans' ? t.pricingUnavailable : section.id === 'faq' ? undefined : <CopyText text={section.body}/> }>
-            {section.id === 'plans' && <div className="pricing-grid">
+            {section.id === 'plans' && <div className="ss-stack">
               {[[0], [1,2], [3,4]].map(([first, second]) => (
-                <article key={first}>
+                <article className="ss-plan ss-flow" key={first}>
                   <h3>{plans[first]?.title}</h3>
                   <p><CopyText text={plans[first]?.body}/></p>
                   {second !== undefined && <p><CopyText text={plans[second]?.body}/></p>}

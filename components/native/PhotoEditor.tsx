@@ -104,13 +104,13 @@ export function PhotoEditor({t}: {t: UiStrings}) {
   <div className={`drop${drag?' drag-over':''}${photo?' drop-loaded':''}`} onDragOver={e=>{e.preventDefault();setDrag(true);}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);void load(e.dataTransfer.files[0]);}}>
    <input id="photo" name="photo" data-tool-input="photo" type="file" accept="image/jpeg,image/png" hidden ref={picker} aria-label={t.choosePhoto} onChange={e=>{void load(e.target.files?.[0]);e.target.value='';}}/>
    <button type="button" ref={choose} onClick={()=>picker.current?.click()}>{photo?t.replacePhoto:t.choosePhoto}</button>
-   {!photo && <><p>{t.photoHint}</p><button type="button" data-shipsite-example onClick={()=>void loadExample()}>Try example: Space Shuttle portrait</button></>}
-   {(!photo || photo.example) && <p data-shipsite-example-credit>Photo: <a href="https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut">NASA via scikit-image</a> (public domain; practice mark added).</p>}
+   {!photo && <><p>{t.photoHint}</p><div role="group" aria-describedby="example-credit"><button type="button" data-shipsite-example aria-controls="photo-preview" onClick={()=>void loadExample()}>Try example: Space Shuttle portrait</button></div></>}
+   {(!photo || photo.example) && <p id="example-credit" data-shipsite-example-credit>Photo: <a href="https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut">NASA via scikit-image</a> (public domain; practice mark added).</p>}
    <p role="status" hidden={!exampleStatus}>{exampleStatus}</p>
    {invalid && <p role="alert">{t.badPhoto}</p>}
   </div>
-  {photo && <>
-   <div className="photo-stage"><div className="photo-plane" style={{width:`${zoom}%`, aspectRatio:`${photo.width}/${photo.height}`}}>
+  <div id="photo-preview" aria-live="polite" hidden={!photo}>
+  {photo && <div className="photo-stage"><div className="photo-plane" style={{width:`${zoom}%`, aspectRatio:`${photo.width}/${photo.height}`}}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={output&&!before?output:photo.url} alt={output&&!before?t.after:t.before} draggable={false}/>
     <canvas ref={canvas} data-mask-canvas data-paint-canvas tabIndex={0} aria-label={t.maskCanvas} width={Math.max(1,Math.round(photo.width*scale))} height={Math.max(1,Math.round(photo.height*scale))}
@@ -119,7 +119,9 @@ export function PhotoEditor({t}: {t: UiStrings}) {
      onPointerUp={e=>{const current=gesture.current;if(!current||!e.currentTarget.hasPointerCapture(e.pointerId))return;const p=point(e), start=current.points[0];if(current.mode!=='rectangle'||(p.x!==start.x&&p.y!==start.y))edit([...edits,{...current,points:current.mode==='rectangle'?[start,p]:[...current.points,p]}]);gesture.current=undefined;setDraft(undefined);}}
      onPointerCancel={()=>{gesture.current=undefined;setDraft(undefined);}}
      onKeyDown={e=>{if(e.key!=='Enter'||progress)return;e.preventDefault();const x=photo.width/2,y=photo.height/2,r=Math.min(size/2,x/2,y/2);edit([...edits,{mode:'rectangle',size,points:[{x:x-r,y:y-r},{x:x+r,y:y+r}]}]);}}/>
-   </div></div>
+   </div></div>}
+  </div>
+  {photo && <>
    <div className="photo-controls"><button type="button" disabled={!edits.length||!!progress} onClick={()=>edit(edits.slice(0,-1))}>{t.undo}</button><button type="button" disabled={!edits.length||!!progress} onClick={()=>edit([])}>{t.reset}</button><label>{t.zoom} <output>{zoom}%</output><input type="range" min={100} max={300} step={10} value={zoom} onChange={e=>setZoom(+e.target.value)}/></label></div>
    <details className="photo-options"><summary>{t.moreOptions}</summary><div className="photo-controls"><label htmlFor="mask-mode">{t.maskTool}</label><select id="mask-mode" value={mode} onChange={e=>setMode(e.target.value as MaskEdit['mode'])}><option value="brush">{t.brush}</option><option value="rectangle">{t.rectangle}</option><option value="erase">{t.erase}</option></select><label>{t.brushSize} <output>{size} px</output><input type="range" min={6} max={120} value={size} onChange={e=>setSize(+e.target.value)}/></label></div></details>
   </>}

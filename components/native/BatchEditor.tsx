@@ -124,7 +124,7 @@ export function BatchEditor() {
   return <section id="batch-repair" className="repair-bench photo-editor batch-editor" data-tool-id="batch-photo" data-capability="batch-photo" data-operation="batch-repair-and-export" aria-labelledby="batch-title">
     <h2 id="batch-title">Batch repair</h2>
     <p>Mask each photo and export the full-size PNGs together. Photos stay on this device.</p>
-    <p><button type="button" disabled={busy} onClick={()=>void demo()}>Try two practice photos</button> NASA portrait and tabletop · $0 · no allowance used</p>
+    <p><button type="button" aria-controls="batch-status" disabled={busy} onClick={()=>void demo()}>Try two practice photos</button> NASA portrait and tabletop · $0 · no allowance used</p>
     <label htmlFor="batch-photos">Choose photos</label>{' '}
     <input id="batch-photos" name="photos" data-tool-input="photos" style={{ maxWidth: '100%' }} type="file" multiple accept="image/jpeg,image/png" disabled={busy} onChange={event => { void load(Array.from(event.currentTarget.files ?? [])); event.currentTarget.value = ''; }} />
     <details><summary>More options</summary><div className="batch-controls">
@@ -145,8 +145,8 @@ export function BatchEditor() {
     </>}
     {allowance && <p data-shipsite-plan={allowance.plan}>{allowance.plan}: {allowance.remaining} photos remaining this month · {allowance.perBatch} per batch</p>}
     {!practice && !!items.length && <p>Allowance used on successful repair: {items.length} {items.length === 1 ? 'photo' : 'photos'}.</p>}
-    <div className="batch-controls"><button type="button" data-primary-action data-tool-primary data-primary className="primary" disabled={busy} onClick={() => void start()}>Repair batch</button>{busy && job.current && <button type="button" onClick={() => job.current?.abort()}>Cancel batch</button>}</div>
-    <p role="status">{message}</p>
+    <div className="batch-controls"><button type="button" aria-controls="batch-status" data-primary-action data-tool-primary data-primary className="primary" disabled={busy} onClick={() => void start()}>Repair batch</button>{busy && job.current && <button type="button" onClick={() => job.current?.abort()}>Cancel batch</button>}</div>
+    <p id="batch-status" role="status">{message}</p>
     {!!results.length && <><h3>Batch results</h3>{results.map((result, i) => <figure key={result.url} data-batch-result>
       <img loading="lazy" className="batch-result-image" alt={`${after.includes(i) ? 'Repaired' : 'Original'} photo ${i + 1}`} src={after.includes(i) ? result.url : items[i].url} />
       <figcaption>Photo {i + 1} · {items[i].width} × {items[i].height} PNG</figcaption>

@@ -19,6 +19,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {content.faq?.length ? <Section id="faq" title={uiStringsFor(config.language).photoFaq}>
             {content.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p><CopyText text={item.answer} /></p></details>)}
           </Section> : null}
+          <BatchEditor />
           <Closing id={section.id} title={section.title} line={<CopyText text={section.body} />} action={action && <a href="#tool">{action.label}</a>} />
         </div>;
         return <Section key={section.id} id={section.id} title={section.title} lead={<CopyText text={section.body} />}>
@@ -27,6 +28,5 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </Section>;
       })}
     </Container>
-    <BatchEditor />
   </main><SiteFooter config={config}/></>;
 }

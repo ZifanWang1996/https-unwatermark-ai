@@ -89,6 +89,8 @@
 @media(max-width:760px) { .contact-grid { grid-template-columns:minmax(0,1fr); } }
 
 .inner-page { padding-block: var(--space-section); }
+.repair-home h2 { font-size: var(--text-title, var(--step-3)); }
+.inner-page h1.text-display { font-size: var(--text-display, var(--step-4)); }
 .inner-page h1 { font-size: var(--type-title); text-wrap: balance; }
 .inner-lead { max-width: 74ch; margin-block: 12px var(--space-group); text-wrap: pretty; }
 .policy-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-group); }
@@ -133,6 +135,7 @@
 .inner-page .ss-section > .ss-container { max-width: none; padding-inline: 0; }
 .policy-grid nav { padding-inline: 0; background: transparent; }
 .contact-ticket { padding-inline: 0; background: transparent; }
+button[data-shipsite-example] { cursor: pointer; }
 [data-capability="single-photo"] .drop:not(.drop-loaded) > button:not([data-shipsite-example]) { background: var(--accent); color: #fff; min-width: 160px; cursor: pointer; }
 [data-capability="single-photo"] .drop:not(.drop-loaded) > button:not([data-shipsite-example]):hover { background: #10394d; }
 [data-capability="single-photo"] .drop:not(.drop-loaded) > button:not([data-shipsite-example]):active { background: #092635; }

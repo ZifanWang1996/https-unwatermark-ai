@@ -9,7 +9,7 @@ export default function AboutPage({content, config}: NativeRouteProps) {
     <SiteHeader config={config}/>
     <main id="main-content">
       <Container className="inner-page about-page">
-        <h1>{content.h1}</h1>
+        <h1 className="text-display">{content.h1}</h1>
         <p className="inner-lead"><CopyText text={content.heroText}/></p>
         {content.sections?.map(section => (
           <Section key={section.id} id={section.id} title={section.title} lead={<CopyText text={section.body}/>}>
