@@ -1,4 +1,5 @@
 'use client';
+import { track } from '@/lib/shipsite-events';
 import { useEffect, useRef, useState } from 'react';
 import { paintMask, selectionBytes, type MaskEdit } from '@/lib/photo-mask';
 import { repairPhoto } from '@/lib/photo-repair-client';
@@ -88,6 +89,7 @@ export function BatchEditor() {
     job.current = controller; setBusy(true); say(free ? 'Preparing practice photos…' : 'Checking allowance…');
     try {
       if (!free) setAllowance(await access('reserve', { id, count: items.length }));
+      if (!free && !controller.signal.aborted) track("task_start", {});
       for (const [i, item] of items.entries()) {
         controller.signal.throwIfAborted();
         const { mask, selected } = selectionBytes(item.edits, item.width, item.height);
@@ -98,7 +100,9 @@ export function BatchEditor() {
       controller.signal.throwIfAborted();
       if (!free) setAllowance(await access('complete', { id })); reservation.current = id;
       showAfter(next.map((_,i)=>i)); setResults(next); say(`${next.length} ${next.length === 1 ? 'photo' : 'photos'} repaired`);
+      if (!free) track("task_complete", {});
     } catch (error) {
+      if (!free && !controller.signal.aborted) track("task_error", {});
       next.forEach(result => URL.revokeObjectURL(result.url));
       let update = '';
       if (!free) try { setAllowance(await access('release', { id })); update = ' Allowance updated.'; } catch { /* Access may never have been granted. */ }
@@ -113,6 +117,7 @@ export function BatchEditor() {
       if (!practice) setAllowance(await access('export', { id: reservation.current }));
       const url = URL.createObjectURL(blob), link = document.createElement('a');
       link.href = url; link.download = 'repaired-photos.zip'; link.click();
+      if (!practice) track("export", { format: "zip" });
       setTimeout(() => URL.revokeObjectURL(url), 30000);
     } catch (error) { say((error as Error).message); } finally { setBusy(false); }
   }
