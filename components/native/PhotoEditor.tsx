@@ -84,6 +84,16 @@ export function PhotoEditor({t}: {t: UiStrings}) {
   } catch(e) { if (!job.signal.aborted) setError(e instanceof Error && e.message==='engine' ? 'The local repair engine could not load. Check your connection and try again.' : e instanceof Error && e.message==='empty' ? t.emptyMask : t.repairError); }
   finally { if(active.current===job) { active.current=undefined; setProgress(undefined); } }
  }
+ function centerSelection(p: Photo): MaskEdit[] {
+  const x = p.width / 2, y = p.height / 2;
+  const r = Math.min(32, Math.max(2, Math.round(Math.min(x,y) * 0.035)), x, y);
+  return [{mode:'rectangle',size:2*r,points:[{x:x-r,y:y-r},{x:x+r,y:y+r}]}];
+ }
+ function previewCenter() {
+  if (!photo || progress || edits.length || active.current) return;
+  // Temporary preview only. The user's own brush selections stay independent.
+  void run(photo, centerSelection(photo));
+ }
  function point(event: React.PointerEvent<HTMLCanvasElement>) {
   const rect = event.currentTarget.getBoundingClientRect();
   return {x: Math.min(photo!.width,Math.max(0,(event.clientX-rect.left)/rect.width*photo!.width)),y: Math.min(photo!.height,Math.max(0,(event.clientY-rect.top)/rect.height*photo!.height))};
@@ -103,7 +113,7 @@ export function PhotoEditor({t}: {t: UiStrings}) {
    <div className="photo-stage"><div className="photo-plane" style={{width:`${zoom}%`, aspectRatio:`${photo.width}/${photo.height}`}}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={output&&!before?output:photo.url} alt={output&&!before?t.after:t.before} draggable={false}/>
-    <canvas ref={canvas} data-mask-canvas tabIndex={0} aria-label={t.maskCanvas} width={Math.max(1,Math.round(photo.width*scale))} height={Math.max(1,Math.round(photo.height*scale))}
+    <canvas ref={canvas} data-mask-canvas data-paint-canvas tabIndex={0} aria-label={t.maskCanvas} width={Math.max(1,Math.round(photo.width*scale))} height={Math.max(1,Math.round(photo.height*scale))}
      onPointerDown={e=>{if(progress||!e.isPrimary||e.button!==0)return;e.currentTarget.focus();e.currentTarget.setPointerCapture(e.pointerId);gesture.current={mode,points:[point(e)],size};setDraft(gesture.current);}}
      onPointerMove={e=>{const current=gesture.current;if(!current||!e.currentTarget.hasPointerCapture(e.pointerId))return;const p=point(e);gesture.current={...current,points:current.mode==='rectangle'?[current.points[0],p]:[...current.points,p]};setDraft(gesture.current);}}
      onPointerUp={e=>{const current=gesture.current;if(!current||!e.currentTarget.hasPointerCapture(e.pointerId))return;const p=point(e), start=current.points[0];if(current.mode!=='rectangle'||(p.x!==start.x&&p.y!==start.y))edit([...edits,{...current,points:current.mode==='rectangle'?[start,p]:[...current.points,p]}]);gesture.current=undefined;setDraft(undefined);}}
@@ -113,7 +123,8 @@ export function PhotoEditor({t}: {t: UiStrings}) {
    <div className="photo-controls"><button type="button" disabled={!edits.length||!!progress} onClick={()=>edit(edits.slice(0,-1))}>{t.undo}</button><button type="button" disabled={!edits.length||!!progress} onClick={()=>edit([])}>{t.reset}</button><label>{t.zoom} <output>{zoom}%</output><input type="range" min={100} max={300} step={10} value={zoom} onChange={e=>setZoom(+e.target.value)}/></label></div>
    <details className="photo-options"><summary>{t.moreOptions}</summary><div className="photo-controls"><label htmlFor="mask-mode">{t.maskTool}</label><select id="mask-mode" value={mode} onChange={e=>setMode(e.target.value as MaskEdit['mode'])}><option value="brush">{t.brush}</option><option value="rectangle">{t.rectangle}</option><option value="erase">{t.erase}</option></select><label>{t.brushSize} <output>{size} px</output><input type="range" min={6} max={120} value={size} onChange={e=>setSize(+e.target.value)}/></label></div></details>
   </>}
-  <div className="photo-action"><button type="button" data-tool-primary data-primary aria-disabled={!progress&&(!photo||!edits.length)} onClick={progress?()=>active.current?.abort():()=>void run()}>{progress?t.cancelRepair:!photo?t.addPhoto:!edits.length?t.addMask:error?t.retryRepair:t.repairPhoto}</button>
+  {photo && !progress && !edits.length && <p role="status">{output ? 'Only a small spot at the center was repaired. Draw on the photo to replace this preview with your own selection.' : 'Brush over the mark you want to remove, or preview a small repair at the center. Your original stays untouched.'}</p>}
+  <div className="photo-action"><button type="button" data-tool-primary data-jtbd-action data-primary disabled={!photo && !progress} onClick={progress?()=>active.current?.abort():edits.length?()=>void run():previewCenter}>{progress?t.cancelRepair:!photo?t.addPhoto:!edits.length?'Preview repair at center':error?t.retryRepair:t.repairPhoto}</button>
    {progress&&<div role="status"><label>{t[progress.stage]} <progress max={progress.total} value={progress.completed}/></label></div>}
    {error&&<p role="alert">{error}</p>}
    {output&&photo&&<div className="photo-result" data-tool-output data-state="result"><div className="photo-controls"><button type="button" aria-pressed={before} onClick={()=>setBefore(true)}>{t.before}</button><button type="button" aria-pressed={!before} onClick={()=>setBefore(false)}>{t.after}</button></div><span>{photo.width} × {photo.height} PNG</span><a className="photo-download" href={output} download={`${photo.file.name.replace(/\.[^.]+$/,'')}-repaired.png`}>{t.downloadPhoto}</a><a href="#batch-repair">Repair more photos in a batch</a></div>}

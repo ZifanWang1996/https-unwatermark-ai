@@ -1,5 +1,5 @@
 // Aggregate counters only. Drop identifiers, campaign strings and user content.
-const names = new Set(['page_view', 'file_selected', 'file_ready', 'task_start', 'task_complete', 'task_error', 'export', 'price_view']);
+const names = new Set(['page_view', 'file_selected', 'file_ready', 'task_start', 'task_complete', 'task_error', 'export', 'price_view', 'cta_click', 'batch_offer_click', 'paywall_shown']);
 const paths = new Set(['/', '/about/', '/pricing/', '/contact/', '/privacy/', '/terms/', '/refund/']);
 export async function aggregateEvents(request, env) {
   const reply = status => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -28,7 +28,7 @@ export async function aggregateEvents(request, env) {
   if (typeof input.site_version_id === 'string' && /^ver_[A-Za-z0-9_.-]{1,124}$/.test(input.site_version_id)) props.site_version_id = input.site_version_id;
   try {
     await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,'')")
-      .bind(crypto.randomUUID(), e.name, e.path, JSON.stringify(props), new Date().toISOString()).run();
+      .bind('evt_' + crypto.randomUUID().replaceAll('-', '').slice(-16), e.name, e.path, JSON.stringify(props), new Date().toISOString()).run();
     return reply(204);
   } catch { return reply(503); }
 }
