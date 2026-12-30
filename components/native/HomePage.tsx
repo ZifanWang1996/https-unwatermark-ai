@@ -16,6 +16,15 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         if (section.id === 'tool') return <section key={section.id} id={section.id} className="repair-bench" aria-label={section.title}><PhotoEditor t={uiStringsFor(config.language)} /><p>{<CopyText text={section.body} />}</p><p><a href="#batch-repair">Batch repair</a></p></section>;
 
         if (section.id === 'closing') return <div key={section.id}>
+          <Section id="portrait-practice" title="Try the Space Shuttle portrait at the same zoom">
+            <p>In the <a href="#tool">watermark remover</a>, choose “Try example: Space Shuttle portrait”. Brush over one letter and press Repair photo. For a Before/After check, switch between Original and Repaired without changing the zoom.</p>
+          </Section>
+          <Section id="missed-edge" title="If part of a letter remains, cover just the missed edge">
+            <p>Open More options and shrink the brush. Add a short stroke along the remaining sliver, then press Repair photo again.</p>
+          </Section>
+          <Section id="fine-detail" title="If fine detail turns blurry, stop widening the selection">
+            <p>Local repair blends nearby pixels. If a seam looks soft, try a narrower selection. If the mark hides detail you need, switch to an unmarked photo you own or have permission to edit.</p>
+          </Section>
           {content.faq?.length ? <Section id="faq" title={uiStringsFor(config.language).photoFaq}>
             {content.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p><CopyText text={item.answer} /></p></details>)}
           </Section> : null}
